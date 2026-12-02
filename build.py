@@ -451,20 +451,21 @@ def main():
                        key=lambda a: ({"mainland": 0, "antharis": 1}.get(a.get("area"), 2), a.get("area", ""))),
           open_count=puzzles.get("open", 0), charm_count=puzzles.get("charms", 0))
     booklets = load("booklets").get("booklets", {})
-    open_names = {a.lower() for a in areas.get("areas", [])}
     write("/world/", "world.html", page_title="The World", snapshot=True,
           areas=areas.get("areas", []), booklets=booklets,
-          other_booklets=sorted(w for w in booklets if w not in open_names),
+          hosted={b["host"]: w for w, b in booklets.items() if b.get("host")},
           intro=pages.get("the-world", {}).get("body", ""))
-    # a booklet gets a page only when its wizard's area is open: the
-    # others are named on the World page, without a link
+    # every booklet in the export is one a clerk hands out and belongs to
+    # an open area, so each gets a page; an area booklet (Greece,
+    # Dreamworld) is linked from the page of the wizard whose castle
+    # leads to it
     for wiz, book in booklets.items():
-        if wiz not in open_names:
-            continue
         write("/world/%s/" % wiz, "booklet.html", snapshot=True,
               page_title="%s's tourist booklet" % wiz.capitalize(),
-              wiz=wiz.capitalize(), chapters=book.get("chapters", []),
-              antharis=book.get("antharis", []))
+              wiz=wiz.capitalize(), kind=book.get("kind", "wizard"),
+              chapters=book.get("chapters", []),
+              antharis=book.get("antharis", []),
+              also=sorted(w for w, b in booklets.items() if b.get("host") == wiz))
     gpages = guild_pages()
     write("/guilds/", "guilds.html", page_title="Guilds", snapshot=True,
           guilds=[dict(g, page="/guilds/%s/" % GUILD_PAGES[g["name"]]
