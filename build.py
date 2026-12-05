@@ -208,6 +208,17 @@ def quest_title(q):
     return line or q.get("name", "")
 
 
+def quest_owner(q):
+    """The quest's author, as the game shows it, and its maintainer when
+    that is somebody else: 'Lectral (maintained by Auric)'. An export
+    without an author shows the maintainer alone."""
+    author = (q.get("author") or "").strip().capitalize()
+    maintainer = (q.get("maintainer") or "").strip().capitalize()
+    if author and maintainer and author != maintainer:
+        return author + " (maintained by " + maintainer + ")"
+    return author or maintainer
+
+
 # ------------------------------------------------------------- content
 
 def content_pages():
@@ -358,6 +369,7 @@ def main():
     env.filters["lightbox"] = lightbox
     env.filters["duration"] = duration
     env.filters["quest_title"] = quest_title
+    env.filters["quest_owner"] = quest_owner
 
     quests = load("quests")
     puzzles = load("puzzles")
@@ -418,7 +430,7 @@ def main():
     tiles = {
         "Play": "How to connect, which client to use, and your first steps.",
         "World": "Over 50,000 locations built by its wizards, every open area, and maps of the mainland and Antharis.",
-        "Quests": "Every quest in the game, its points, its maintainer and a hint.",
+        "Quests": "Every quest in the game, its points, its author and maintainer and a hint.",
         "Puzzles": "The puzzles of every open area, and the charms they earn in the Charmers club.",
         "Guilds": "Every guild in the game, and what it is like to play.",
         "Help": "The help pages players read in the game, and the Newbie Booklet.",
