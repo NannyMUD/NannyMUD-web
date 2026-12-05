@@ -234,7 +234,7 @@ GUILD_PAGES = {"Vikings guild": "vikings", "The Holy Monks Order": "monks",
                "Lepers": "lepers", "The Assembly of Knights": "knights",
                "The Hunters Guild": "hunters", "Simyarin": "simyarin",
                "Prophets": "prophets", "Vampires guild": "vampires",
-               "The Masters of NannyMUD": "masters"}
+               "The Masters of NannyMUD": "masters", "The Ones": "theones"}
 
 
 def versioned(path):
